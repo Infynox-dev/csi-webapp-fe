@@ -1,3 +1,4 @@
+import { kalamelaKey } from '../../constants/queryKeys';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, Badge, Button } from '../../components/ui';
@@ -26,7 +27,7 @@ export const ViewParticipants: React.FC = () => {
   
   // Use TanStack Query
   const { data: individualData, isLoading: loadingIndividual } = useQuery({
-    queryKey: ['kalamela', 'participants', 'individual', 'official'],
+    queryKey: kalamelaKey('participants', 'individual', 'official'),
     queryFn: async () => {
       const response = await api.getOfficialIndividualParticipants();
       return response.data.individual_event_participations || {};
@@ -34,7 +35,7 @@ export const ViewParticipants: React.FC = () => {
   });
   
   const { data: groupData, isLoading: loadingGroup } = useQuery({
-    queryKey: ['kalamela', 'participants', 'group', 'official'],
+    queryKey: kalamelaKey('participants', 'group', 'official'),
     queryFn: async () => {
       const response = await api.getOfficialGroupParticipants();
       const rawData = response.data.group_event_participations || {};
@@ -112,7 +113,7 @@ export const ViewParticipants: React.FC = () => {
           setSelectedParticipation(null);
           // Invalidate the specific query
           queryClient.invalidateQueries({ 
-            queryKey: ['kalamela', 'participants', activeTab, 'official'] 
+            queryKey: kalamelaKey('participants', activeTab, 'official') 
           });
         },
       }

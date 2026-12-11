@@ -244,6 +244,7 @@ export const KalamelaRulesManagement: React.FC = () => {
                         <Button
                           variant="primary"
                           size="sm"
+                          seasonWrite
                           onClick={() => handleSaveEdit(rule.id)}
                           disabled={updateRuleMutation.isPending}
                         >

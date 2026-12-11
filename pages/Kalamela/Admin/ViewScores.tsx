@@ -1,3 +1,4 @@
+import { kalamelaKey } from '../../../constants/queryKeys';
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, Badge, Button } from '../../../components/ui';
@@ -32,7 +33,7 @@ export const ViewScores: React.FC = () => {
   
   // Scores queries
   const { data: individualScoresData, isLoading: loadingIndScores } = useQuery({
-    queryKey: ['kalamela', 'scores', 'individual', 'all'],
+    queryKey: kalamelaKey('scores', 'individual', 'all'),
     queryFn: async () => {
       const response = await api.getAdminIndividualScores();
       return response.data.results_dict || {};
@@ -40,7 +41,7 @@ export const ViewScores: React.FC = () => {
   });
   
   const { data: groupScoresData, isLoading: loadingGroupScores } = useQuery({
-    queryKey: ['kalamela', 'scores', 'group', 'all'],
+    queryKey: kalamelaKey('scores', 'group', 'all'),
     queryFn: async () => {
       const response = await api.getAdminGroupScores();
       return response.data.results_dict || {};
@@ -396,6 +397,7 @@ export const ViewScores: React.FC = () => {
                       <Button
                         variant="success"
                         size="sm"
+                        seasonWrite
                         className="group-hover:shadow-md transition-shadow"
                         onClick={() => {
                           console.log('Navigating to:', `/kalamela/admin/scores/${activeTab}/${event.id}/add`);

@@ -1,3 +1,4 @@
+import { kalamelaKey } from '../../../constants/queryKeys';
 import React, { useState, useMemo } from 'react';
 import { Card, Badge, Button } from '../../../components/ui';
 import { Download, RefreshCw } from 'lucide-react';
@@ -155,10 +156,10 @@ export const AdminResults: React.FC = () => {
         // Fetch with refresh=true to bypass server cache
         const response = await api.getKalamelaUnitWiseResults(true);
         // Update the React Query cache with fresh data
-        queryClient.setQueryData(['kalamela', 'adminResults', 'unit-wise'], response.data);
+        queryClient.setQueryData(kalamelaKey('adminResults', 'unit-wise'), response.data);
       } else {
         // For district-wise, invalidate and refetch (refresh support can be added later)
-        await queryClient.invalidateQueries({ queryKey: ['kalamela', 'adminResults', 'district-wise'] });
+        await queryClient.invalidateQueries({ queryKey: kalamelaKey('adminResults', 'district-wise') });
       }
       addToast("Results refreshed successfully", "success");
     } catch (err) {

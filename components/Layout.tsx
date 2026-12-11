@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useSyncExternalStore } from 'react';
 import {
   Menu, 
   X, 
@@ -38,6 +38,8 @@ import { AuthUser } from '../types';
 import { useApplicationForm } from '../hooks/queries';
 import { canAccessUnitChangeRequests } from '../pages/UnitRegistration/utils';
 import { UnitRemovedMembersNotice } from './UnitRemovedMembersNotice';
+import { KalamelaSeasonBar } from './KalamelaSeasonBar';
+import { clearKalamelaSeason, getKalamelaSeasonId, isKalamelaStaffPath, subscribeKalamelaSeason } from '../services/kalamelaSeason';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -323,6 +325,7 @@ const UserDropdown: React.FC = () => {
     clearAuthToken();
     clearAuthUser();
     localStorage.removeItem('user_type');
+    clearKalamelaSeason();
     navigate('/');
     setIsOpen(false);
   };
@@ -416,6 +419,8 @@ const UserDropdown: React.FC = () => {
 export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
+  const seasonId = useSyncExternalStore(subscribeKalamelaSeason, getKalamelaSeasonId, () => null);
+  const onKalamelaStaff = isKalamelaStaffPath(location.pathname);
   
   // Get current user role and filter navigation groups
   const userRole = getUserRole();
@@ -545,7 +550,10 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         <main className="flex-1 overflow-auto bg-bgLight focus:outline-none" tabIndex={-1}>
           <div className="max-w-[1200px] mx-auto p-4 sm:p-6 lg:p-8">
             {userRole === 'unit' && <UnitRemovedMembersNotice />}
-            {children}
+            {onKalamelaStaff && <KalamelaSeasonBar />}
+            <div key={onKalamelaStaff ? `kalamela-${seasonId ?? 'active'}` : 'app'}>
+              {children}
+            </div>
           </div>
         </main>
       </div>

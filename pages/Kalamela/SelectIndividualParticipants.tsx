@@ -189,7 +189,7 @@ export const SelectIndividualParticipants: React.FC = () => {
           <p className="text-sm text-textMuted mt-1">Choose participants from your district</p>
         </div>
         {selectedMembers.size > 0 && (
-          <Button variant="primary" onClick={handleBulkAdd} disabled={submitting}>
+          <Button variant="primary" seasonWrite onClick={handleBulkAdd} disabled={submitting}>
             <Plus className="w-4 h-4 mr-2" />
             Add Selected ({selectedMembers.size})
           </Button>
@@ -470,7 +470,7 @@ export const SelectIndividualParticipants: React.FC = () => {
         </Button>
         <div className="flex gap-3">
           {selectedMembers.size > 0 && (
-            <Button variant="primary" onClick={handleBulkAdd} disabled={submitting}>
+            <Button variant="primary" seasonWrite onClick={handleBulkAdd} disabled={submitting}>
               <Plus className="w-4 h-4 mr-2" />
               Add Selected ({selectedMembers.size})
             </Button>

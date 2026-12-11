@@ -241,7 +241,7 @@ export const EventsManagement: React.FC = () => {
           <h1 className="text-2xl sm:text-3xl font-bold text-textDark tracking-tight">Kalamela Events Management</h1>
           <p className="mt-1 text-sm text-textMuted">Create and manage individual and group events</p>
         </div>
-        <Button variant="primary" size="sm" onClick={() => openModal('add')}>
+        <Button variant="primary" size="sm" seasonWrite onClick={() => openModal('add')}>
           <Plus className="w-4 h-4 mr-2" />
           Add New Event
         </Button>
@@ -304,7 +304,7 @@ export const EventsManagement: React.FC = () => {
                 ? `No ${activeTab} events found` 
                 : `No ${statusFilter} ${activeTab} events found`}
             </p>
-            <Button variant="primary" size="sm" className="mt-4" onClick={() => openModal('add')}>
+            <Button variant="primary" size="sm" className="mt-4" seasonWrite onClick={() => openModal('add')}>
               <Plus className="w-4 h-4 mr-2" />
               Create First Event
             </Button>

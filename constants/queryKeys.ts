@@ -1,3 +1,9 @@
+import { getKalamelaSeasonId } from '../services/kalamelaSeason';
+
+export function kalamelaKey(...parts: unknown[]) {
+  return ['kalamela', getKalamelaSeasonId() ?? 'active', ...parts] as const;
+}
+
 // Centralized query keys for cache management
 export const queryKeys = {
   // Unit Admin
@@ -69,29 +75,29 @@ export const queryKeys = {
 
   // Kalamela
   kalamela: {
-    all: ['kalamela'] as const,
+    all: () => kalamelaKey(),
     events: {
-      all: () => [...queryKeys.kalamela.all, 'events'] as const,
-      individual: () => [...queryKeys.kalamela.events.all(), 'individual'] as const,
-      group: () => [...queryKeys.kalamela.events.all(), 'group'] as const,
+      all: () => kalamelaKey('events'),
+      individual: () => kalamelaKey('events', 'individual'),
+      group: () => kalamelaKey('events', 'group'),
     },
     categories: {
-      all: () => [...queryKeys.kalamela.all, 'categories'] as const,
-      list: () => [...queryKeys.kalamela.categories.all(), 'list'] as const,
-      detail: (id: number) => [...queryKeys.kalamela.categories.all(), 'detail', id] as const,
+      all: () => kalamelaKey('categories'),
+      list: () => kalamelaKey('categories', 'list'),
+      detail: (id: number) => kalamelaKey('categories', 'detail', id),
     },
     registrationFees: {
-      all: () => [...queryKeys.kalamela.all, 'registrationFees'] as const,
-      list: () => [...queryKeys.kalamela.registrationFees.all(), 'list'] as const,
-      detail: (id: number) => [...queryKeys.kalamela.registrationFees.all(), 'detail', id] as const,
+      all: () => kalamelaKey('registrationFees'),
+      list: () => kalamelaKey('registrationFees', 'list'),
+      detail: (id: number) => kalamelaKey('registrationFees', 'detail', id),
     },
-    participants: (eventId: number) => [...queryKeys.kalamela.all, 'participants', eventId] as const,
-    allParticipants: () => [...queryKeys.kalamela.all, 'allParticipants'] as const,
-    scores: (eventId: number) => [...queryKeys.kalamela.all, 'scores', eventId] as const,
-    payments: () => [...queryKeys.kalamela.all, 'payments'] as const,
-    appeals: () => [...queryKeys.kalamela.all, 'appeals'] as const,
-    results: () => [...queryKeys.kalamela.all, 'results'] as const,
-    officialHome: () => [...queryKeys.kalamela.all, 'officialHome'] as const,
+    participants: (eventId: number) => kalamelaKey('participants', eventId),
+    allParticipants: () => kalamelaKey('allParticipants'),
+    scores: (eventId: number) => kalamelaKey('scores', eventId),
+    payments: () => kalamelaKey('payments'),
+    appeals: () => kalamelaKey('appeals'),
+    results: () => kalamelaKey('results'),
+    officialHome: () => kalamelaKey('officialHome'),
   },
 
   // Site Settings

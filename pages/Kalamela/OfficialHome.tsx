@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useSyncExternalStore } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, Badge, Button } from '../../components/ui';
 import { 
@@ -23,6 +23,7 @@ import {
 import { useToast } from '../../components/Toast';
 import { IndividualEvent, GroupEvent } from '../../types';
 import { useKalamelaOfficialHome } from '../../hooks/queries';
+import { isKalamelaReadOnly, subscribeKalamelaSeason } from '../../services/kalamelaSeason';
 
 // Helper type for the API response structure
 interface IndividualEventItem {
@@ -63,6 +64,7 @@ const getCategoryBgColor = (category: string): string => {
 export const KalamelaOfficialHome: React.FC = () => {
   const navigate = useNavigate();
   const { addToast } = useToast();
+  const readOnly = useSyncExternalStore(subscribeKalamelaSeason, isKalamelaReadOnly, () => false);
   
   // State for search and filters
   const [searchTerm, setSearchTerm] = useState('');
@@ -379,7 +381,7 @@ export const KalamelaOfficialHome: React.FC = () => {
                       return (
                         <div
                           key={event.id}
-                          onClick={() => !isFull && navigate(`/kalamela/official/event/individual/${event.id}`)}
+                          onClick={() => !readOnly && !isFull && navigate(`/kalamela/official/event/individual/${event.id}`)}
                           className={`
                             bg-white rounded-xl border-2 p-4 transition-all relative
                             ${isFull 
@@ -461,7 +463,7 @@ export const KalamelaOfficialHome: React.FC = () => {
                       : 'hover:shadow-lg hover:border-success/30 border-transparent cursor-pointer'
                   }
                 `}
-                onClick={() => !isFull && navigate(`/kalamela/official/event/group/${event.id}`)}
+                onClick={() => !readOnly && !isFull && navigate(`/kalamela/official/event/group/${event.id}`)}
               >
                 {/* Status indicator bar */}
                 <div className={`absolute top-0 left-0 w-1 h-full ${
@@ -520,7 +522,7 @@ export const KalamelaOfficialHome: React.FC = () => {
                     disabled={isFull}
                     onClick={(e) => {
                       e.stopPropagation();
-                      if (!isFull) navigate(`/kalamela/official/event/group/${event.id}`);
+                      if (!readOnly && !isFull) navigate(`/kalamela/official/event/group/${event.id}`);
                     }}
                   >
                     {isFull ? (

@@ -367,6 +367,7 @@ export const MasterData: React.FC = () => {
           <Button
             variant="primary"
             size="sm"
+            seasonWrite
             onClick={() => activeTab === 'categories' ? openCategoryModal('add') : openFeeModal('add')}
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -448,7 +449,7 @@ export const MasterData: React.FC = () => {
             <Card className="col-span-full text-center py-12">
               <Tag className="w-12 h-12 text-textMuted mx-auto mb-4" />
               <p className="text-textMuted mb-4">No categories found</p>
-              <Button variant="primary" size="sm" onClick={() => openCategoryModal('add')}>
+              <Button variant="primary" size="sm" seasonWrite onClick={() => openCategoryModal('add')}>
                 <Plus className="w-4 h-4 mr-2" />
                 Create First Category
               </Button>
@@ -501,7 +502,7 @@ export const MasterData: React.FC = () => {
             <Card className="col-span-full text-center py-12">
               <DollarSign className="w-12 h-12 text-textMuted mx-auto mb-4" />
               <p className="text-textMuted mb-4">No registration fees found</p>
-              <Button variant="primary" size="sm" onClick={() => openFeeModal('add')}>
+              <Button variant="primary" size="sm" seasonWrite onClick={() => openFeeModal('add')}>
                 <Plus className="w-4 h-4 mr-2" />
                 Create First Fee
               </Button>
@@ -639,6 +640,7 @@ export const MasterData: React.FC = () => {
                               <Button
                                 variant="primary"
                                 size="sm"
+                                seasonWrite
                                 onClick={() => handleSaveRuleEdit(rule.id)}
                                 disabled={updateRuleMutation.isPending}
                               >

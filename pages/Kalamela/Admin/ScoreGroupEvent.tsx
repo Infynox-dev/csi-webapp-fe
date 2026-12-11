@@ -386,6 +386,7 @@ export const ScoreGroupEvent: React.FC = () => {
         </div>
         <Button
           variant="success"
+          seasonWrite
           onClick={handleSubmit}
           disabled={submitting || validScores.length === 0}
         >
@@ -620,6 +621,7 @@ export const ScoreGroupEvent: React.FC = () => {
       <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-borderColor sm:hidden">
         <Button
           variant="success"
+          seasonWrite
           className="w-full"
           onClick={handleSubmit}
           disabled={submitting || validScores.length === 0}

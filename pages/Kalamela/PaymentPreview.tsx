@@ -214,7 +214,7 @@ export const PaymentPreview: React.FC = () => {
           <Button variant="outline" onClick={() => navigate('/kalamela/official/participants')}>
             View Participants
           </Button>
-          <Button variant="primary" onClick={handleOpenPaymentDialog}>
+          <Button variant="primary" seasonWrite onClick={handleOpenPaymentDialog}>
             <CreditCard className="w-4 h-4 mr-2" />
             Proceed to Payment
           </Button>
@@ -236,7 +236,7 @@ export const PaymentPreview: React.FC = () => {
             <p className="text-sm text-textMuted mb-4">
               Your previous payment was declined. Please upload a new payment proof to continue.
             </p>
-            <Button variant="primary" onClick={handleOpenPaymentDialog}>
+            <Button variant="primary" seasonWrite onClick={handleOpenPaymentDialog}>
               <Upload className="w-4 h-4 mr-2" />
               Re-upload Payment Proof
             </Button>
@@ -311,6 +311,7 @@ export const PaymentPreview: React.FC = () => {
                     </Button>
                     <Button
                       variant="primary"
+                      seasonWrite
                       onClick={isDeclined ? handleReuploadProof : handleCreatePaymentWithProof}
                       disabled={!paymentFile || uploading}
                     >

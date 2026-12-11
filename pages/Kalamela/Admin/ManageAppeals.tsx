@@ -128,6 +128,7 @@ export const ManageAppeals: React.FC = () => {
                     <Button
                       variant="primary"
                       size="sm"
+                      seasonWrite
                       onClick={() => openReplyDialog(appeal)}
                     >
                       <MessageSquare className="w-4 h-4 mr-2" />
@@ -278,6 +279,7 @@ export const ManageAppeals: React.FC = () => {
                   </Button>
                   <Button
                     variant="primary"
+                    seasonWrite
                     onClick={handleReply}
                     disabled={resolveMutation.isPending || !reply.trim()}
                   >

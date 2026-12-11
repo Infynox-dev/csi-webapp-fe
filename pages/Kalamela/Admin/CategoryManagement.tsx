@@ -136,7 +136,7 @@ export const CategoryManagement: React.FC = () => {
           <h1 className="text-2xl sm:text-3xl font-bold text-textDark tracking-tight">Event Categories</h1>
           <p className="mt-1 text-sm text-textMuted">Manage categories for individual events</p>
         </div>
-        <Button variant="primary" size="sm" onClick={() => openModal('add')}>
+        <Button variant="primary" size="sm" seasonWrite onClick={() => openModal('add')}>
           <Plus className="w-4 h-4 mr-2" />
           Add Category
         </Button>
@@ -156,7 +156,7 @@ export const CategoryManagement: React.FC = () => {
           <Card className="col-span-full text-center py-12">
             <Tag className="w-12 h-12 text-textMuted mx-auto mb-4" />
             <p className="text-textMuted mb-4">No categories found</p>
-            <Button variant="primary" size="sm" onClick={() => openModal('add')}>
+            <Button variant="primary" size="sm" seasonWrite onClick={() => openModal('add')}>
               <Plus className="w-4 h-4 mr-2" />
               Create First Category
             </Button>

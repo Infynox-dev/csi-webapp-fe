@@ -3189,6 +3189,45 @@ class ApiService {
     return { data: true, message: 'Registration fee deleted successfully', status: 200 };
   }
 
+  async listKalamelaSeasons(scope: 'admin' | 'official') {
+    const token = this.getToken();
+    if (!token) throw new Error('Authentication required');
+    const path = scope === 'admin' ? '/kalamela/admin/seasons' : '/kalamela/official/seasons';
+    return httpGet<Array<{ id: number; year: number; status: string; is_active: boolean }>>(path, { token });
+  }
+
+  async getKalamelaSeasonCatalog(seasonId: number) {
+    const token = this.getToken();
+    if (!token) throw new Error('Authentication required');
+    return httpGet<{
+      rules: Array<{ id: number; rule_key: string; display_name: string }>;
+      fees: Array<{ id: number; name: string; amount: number }>;
+      individual_events: Array<{ id: number; name: string }>;
+      group_events: Array<{ id: number; name: string }>;
+    }>(`/kalamela/admin/seasons/${seasonId}/catalog`, { token });
+  }
+
+  async openKalamelaSeason(year: number) {
+    const token = this.getToken();
+    if (!token) throw new Error('Authentication required');
+    return httpPost<{ id: number; year: number; status: string }>('/kalamela/admin/seasons', { year }, { token });
+  }
+
+  async copyKalamelaSeason(payload: {
+    source_season_id: number;
+    rules: 'all' | number[];
+    fees: 'all' | number[];
+    events: 'all' | Array<{ id: number; event_type: 'individual' | 'group' }>;
+    include_schedules: boolean;
+  }) {
+    const token = this.getToken();
+    if (!token) throw new Error('Authentication required');
+    return httpPost<{
+      copied: Record<string, number>;
+      skipped: { rules: string[]; fees: string[]; individual_events: string[]; group_events: string[] };
+    }>('/kalamela/admin/seasons/copy', payload, { token });
+  }
+
   // ==================== KALAMELA RULES MASTER ====================
 
   // GET /kalamela/admin/rules/grouped - Get all rules grouped by category

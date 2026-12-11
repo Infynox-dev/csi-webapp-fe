@@ -1,4 +1,5 @@
 import { AuthUser } from '../types';
+import { clearKalamelaSeason } from './kalamelaSeason';
 
 const TOKEN_KEY = 'auth_token';
 const REFRESH_TOKEN_KEY = 'refresh_token';
@@ -157,6 +158,7 @@ export const clearAuth = () => {
   clearAuthToken();
   clearRefreshToken();
   clearAuthUser();
+  clearKalamelaSeason();
   try {
     localStorage.removeItem('user_type');
   } catch {

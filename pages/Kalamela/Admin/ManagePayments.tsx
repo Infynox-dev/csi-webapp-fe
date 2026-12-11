@@ -557,6 +557,7 @@ export const ManagePayments: React.FC = () => {
                     <Button
                       variant="success"
                       size="sm"
+                      seasonWrite
                       onClick={() => openDialog(payment, 'approve')}
                     >
                       <CheckCircle className="w-4 h-4 mr-2" />

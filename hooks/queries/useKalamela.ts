@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../services/api';
-import { queryKeys } from '../../constants/queryKeys';
+import { kalamelaKey, queryKeys } from '../../constants/queryKeys';
 import { useToast } from '../../components/Toast';
 import { getAuthToken } from '../../services/auth';
 
@@ -117,7 +117,7 @@ export const useEventScores = (eventId: number, eventType?: 'individual' | 'grou
 // Get scores for an individual event by event name (includes unit_name and district_name)
 export const useIndividualEventScoresByName = (eventName: string) => {
   return useQuery({
-    queryKey: ['kalamela', 'scores', 'individual', 'event', eventName],
+    queryKey: kalamelaKey('scores', 'individual', 'event', eventName),
     queryFn: async () => {
       const response = await api.getIndividualEventScoresByName(eventName);
       return response.data;
@@ -130,7 +130,7 @@ export const useIndividualEventScoresByName = (eventName: string) => {
 // Get scores for a group event by event name (includes unit_name and district_name)
 export const useGroupEventScoresByName = (eventName: string) => {
   return useQuery({
-    queryKey: ['kalamela', 'scores', 'group', 'event', eventName],
+    queryKey: kalamelaKey('scores', 'group', 'event', eventName),
     queryFn: async () => {
       const response = await api.getGroupEventScoresByName(eventName);
       return response.data;
@@ -167,7 +167,7 @@ export const useKalamelaOfficialHome = () => {
 // Get eligible members for individual event selection
 export const useEligibleIndividualMembers = (eventId: number) => {
   return useQuery({
-    queryKey: ['kalamela', 'eligibleMembers', 'individual', eventId],
+    queryKey: kalamelaKey('eligibleMembers', 'individual', eventId),
     queryFn: async () => {
       const response = await api.selectIndividualEvent(eventId);
       return response.data;
@@ -179,7 +179,7 @@ export const useEligibleIndividualMembers = (eventId: number) => {
 // Get eligible members for group event selection
 export const useEligibleGroupMembers = (eventId: number) => {
   return useQuery({
-    queryKey: ['kalamela', 'eligibleMembers', 'group', eventId],
+    queryKey: kalamelaKey('eligibleMembers', 'group', eventId),
     queryFn: async () => {
       const response = await api.selectGroupEvent(eventId);
       return response.data;
@@ -193,7 +193,7 @@ export const useEligibleGroupMembers = (eventId: number) => {
 // Get all admin individual participants (grouped by event name)
 export const useAdminIndividualParticipants = () => {
   return useQuery({
-    queryKey: ['kalamela', 'admin', 'participants', 'individual'],
+    queryKey: kalamelaKey('admin', 'participants', 'individual'),
     queryFn: async () => {
       const response = await api.getAdminIndividualParticipants();
       return response.data;
@@ -206,7 +206,7 @@ export const useAdminIndividualParticipants = () => {
 // Get all admin group participants (grouped by event name and team)
 export const useAdminGroupParticipants = () => {
   return useQuery({
-    queryKey: ['kalamela', 'admin', 'participants', 'group'],
+    queryKey: kalamelaKey('admin', 'participants', 'group'),
     queryFn: async () => {
       const response = await api.getAdminGroupParticipants();
       return response.data;
@@ -225,7 +225,7 @@ export const useIndividualEventScoring = (eventId: number, eventName?: string) =
   const resolvedEventName = eventName || eventsQuery.data?.find((e: any) => e.id === eventId)?.name;
   
   return useQuery({
-    queryKey: ['kalamela', 'scoring', 'individual', eventId, resolvedEventName],
+    queryKey: kalamelaKey('scoring', 'individual', eventId, resolvedEventName),
     queryFn: async () => {
       // Get participants for this specific event
       const allParticipants = participantsQuery.data || {};
@@ -258,7 +258,7 @@ export const useGroupEventScoring = (eventId: number, eventName?: string) => {
   const resolvedEventName = eventName || eventsQuery.data?.find((e: any) => e.id === eventId)?.name;
   
   return useQuery({
-    queryKey: ['kalamela', 'scoring', 'group', eventId, resolvedEventName],
+    queryKey: kalamelaKey('scoring', 'group', eventId, resolvedEventName),
     queryFn: async () => {
       // Get participants for this specific event
       const allParticipants = participantsQuery.data || {};
@@ -289,7 +289,7 @@ export const useGroupEventScoring = (eventId: number, eventName?: string) => {
 // Get admin home data (for score management)
 export const useKalamelaAdminHome = () => {
   return useQuery({
-    queryKey: ['kalamela', 'adminHome'],
+    queryKey: kalamelaKey('adminHome'),
     queryFn: async () => {
       const response = await api.getKalamelaAdminHome();
       return response.data;
@@ -300,7 +300,7 @@ export const useKalamelaAdminHome = () => {
 // Get events with schedules
 export const useEventsWithSchedules = () => {
   return useQuery({
-    queryKey: ['kalamela', 'events', 'with-schedules'],
+    queryKey: kalamelaKey('events', 'with-schedules'),
     queryFn: async () => {
       const response = await api.getEventsWithSchedules();
       return response.data;
@@ -311,7 +311,7 @@ export const useEventsWithSchedules = () => {
 // Get admin individual scores
 export const useAdminIndividualScores = () => {
   return useQuery({
-    queryKey: ['kalamela', 'scores', 'individual', 'all'],
+    queryKey: kalamelaKey('scores', 'individual', 'all'),
     queryFn: async () => {
       const response = await api.getAdminIndividualScores();
       return response.data;
@@ -322,7 +322,7 @@ export const useAdminIndividualScores = () => {
 // Get admin group scores
 export const useAdminGroupScores = () => {
   return useQuery({
-    queryKey: ['kalamela', 'scores', 'group', 'all'],
+    queryKey: kalamelaKey('scores', 'group', 'all'),
     queryFn: async () => {
       const response = await api.getAdminGroupScores();
       return response.data;
@@ -335,7 +335,7 @@ export const useAdminGroupScores = () => {
 // Get payment preview data
 export const useKalamelaPaymentPreview = () => {
   return useQuery({
-    queryKey: ['kalamela', 'paymentPreview'],
+    queryKey: kalamelaKey('paymentPreview'),
     queryFn: async () => {
       const response = await api.getOfficialPreview();
       return response.data;
@@ -348,7 +348,7 @@ export const useKalamelaPaymentPreview = () => {
 // Get public kalamela results
 export const usePublicKalamelaResults = () => {
   return useQuery({
-    queryKey: ['kalamela', 'publicResults'],
+    queryKey: kalamelaKey('publicResults'),
     queryFn: async () => {
       const response = await api.getPublicKalamelaResults();
       return response.data;
@@ -360,7 +360,7 @@ export const usePublicKalamelaResults = () => {
 // Get top performers
 export const useKalamelaTopPerformers = () => {
   return useQuery({
-    queryKey: ['kalamela', 'topPerformers'],
+    queryKey: kalamelaKey('topPerformers'),
     queryFn: async () => {
       const response = await api.getKalamelaTopPerformers();
       return response.data;
@@ -411,7 +411,7 @@ export const useSubmitAppeal = () => {
 // Get appeal status
 export const useAppealStatus = (participantId?: number, chestNumber?: string) => {
   return useQuery({
-    queryKey: ['kalamela', 'appealStatus', participantId, chestNumber],
+    queryKey: kalamelaKey('appealStatus', participantId, chestNumber),
     queryFn: async () => {
       const response = await api.getAppealStatus(participantId, chestNumber);
       return response.data;
@@ -424,7 +424,7 @@ export const useAppealStatus = (participantId?: number, chestNumber?: string) =>
 // Get print view data
 export const useKalamelaPrintData = () => {
   return useQuery({
-    queryKey: ['kalamela', 'printData'],
+    queryKey: kalamelaKey('printData'),
     queryFn: async () => {
       const response = await api.getKalamelaPrintData();
       return response.data;
@@ -436,7 +436,7 @@ export const useKalamelaPrintData = () => {
 // refresh: Optional boolean to force refresh server cache (default: false)
 export const useKalamelaUnitWiseResults = (refresh?: boolean) => {
   return useQuery({
-    queryKey: ['kalamela', 'adminResults', 'unit-wise', refresh],
+    queryKey: kalamelaKey('adminResults', 'unit-wise', refresh),
     queryFn: async () => {
       const response = await api.getKalamelaUnitWiseResults(refresh);
       return response.data;
@@ -447,7 +447,7 @@ export const useKalamelaUnitWiseResults = (refresh?: boolean) => {
 // Get admin district-wise results
 export const useKalamelaDistrictWiseResults = () => {
   return useQuery({
-    queryKey: ['kalamela', 'adminResults', 'district-wise'],
+    queryKey: kalamelaKey('adminResults', 'district-wise'),
     queryFn: async () => {
       const response = await api.getKalamelaDistrictWiseResults();
       return response.data;
@@ -458,7 +458,7 @@ export const useKalamelaDistrictWiseResults = () => {
 // Get admin results (deprecated - use specific hooks instead)
 export const useKalamelaAdminResults = () => {
   return useQuery({
-    queryKey: ['kalamela', 'adminResults'],
+    queryKey: kalamelaKey('adminResults'),
     queryFn: async () => {
       const response = await api.getKalamelaAdminResults();
       return response.data;
@@ -859,8 +859,8 @@ export const useAddIndividualParticipant = () => {
       return api.addIndividualParticipant(data);
     },
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['kalamela', 'eligibleMembers', 'individual', variables.individual_event_id] });
-      queryClient.invalidateQueries({ queryKey: ['kalamela', 'districtMembers'] });
+      queryClient.invalidateQueries({ queryKey: kalamelaKey('eligibleMembers', 'individual', variables.individual_event_id) });
+      queryClient.invalidateQueries({ queryKey: kalamelaKey('districtMembers') });
       queryClient.invalidateQueries({ queryKey: queryKeys.kalamela.officialHome() });
       addToast('Participant added successfully', 'success');
     },
@@ -881,7 +881,7 @@ export const useAddGroupParticipants = () => {
       return api.addGroupParticipants(data);
     },
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['kalamela', 'eligibleMembers', 'group', variables.group_event_id] });
+      queryClient.invalidateQueries({ queryKey: kalamelaKey('eligibleMembers', 'group', variables.group_event_id) });
       queryClient.invalidateQueries({ queryKey: queryKeys.kalamela.officialHome() });
       addToast('Team registered successfully', 'success');
     },
@@ -901,7 +901,7 @@ export const useSubmitKalamelaPayment = () => {
       return api.submitKalamelaPayment(data);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['kalamela', 'paymentPreview'] });
+      queryClient.invalidateQueries({ queryKey: kalamelaKey('paymentPreview') });
       queryClient.invalidateQueries({ queryKey: queryKeys.kalamela.officialHome() });
       addToast('Payment submitted successfully', 'success');
     },
@@ -953,7 +953,7 @@ export const useRemoveParticipant = () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.kalamela.participants(variables.eventId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.kalamela.allParticipants() });
       queryClient.invalidateQueries({ queryKey: queryKeys.kalamela.officialHome() });
-      queryClient.invalidateQueries({ queryKey: ['kalamela', 'participants'] });
+      queryClient.invalidateQueries({ queryKey: kalamelaKey('participants') });
       addToast('Participant removed successfully', 'success');
     },
     onError: (error: any) => {
@@ -991,7 +991,7 @@ export const useSubmitScores = () => {
 // Get all rules grouped by category
 export const useKalamelaRulesGrouped = () => {
   return useQuery({
-    queryKey: ['kalamela', 'rules', 'grouped'],
+    queryKey: kalamelaKey('rules', 'grouped'),
     queryFn: async () => {
       return await api.getKalamelaRulesGrouped();
     },
@@ -1005,7 +1005,7 @@ export const useKalamelaRules = (params?: {
   active_only?: boolean;
 }) => {
   return useQuery({
-    queryKey: ['kalamela', 'rules', 'list', params],
+    queryKey: kalamelaKey('rules', 'list', params),
     queryFn: async () => {
       return await api.getKalamelaRules(params);
     },
@@ -1015,7 +1015,7 @@ export const useKalamelaRules = (params?: {
 // Get single rule by ID
 export const useKalamelaRuleById = (ruleId: number) => {
   return useQuery({
-    queryKey: ['kalamela', 'rules', 'detail', ruleId],
+    queryKey: kalamelaKey('rules', 'detail', ruleId),
     queryFn: async () => {
       return await api.getKalamelaRuleById(ruleId);
     },
@@ -1038,7 +1038,7 @@ export const useUpdateKalamelaRule = () => {
       return api.updateKalamelaRule(ruleId, data);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['kalamela', 'rules'] });
+      queryClient.invalidateQueries({ queryKey: kalamelaKey('rules') });
       addToast('Rule updated successfully', 'success');
     },
     onError: (error: any) => {
@@ -1064,7 +1064,7 @@ export const useCreateKalamelaRule = () => {
       return api.createKalamelaRule(data);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['kalamela', 'rules'] });
+      queryClient.invalidateQueries({ queryKey: kalamelaKey('rules') });
       addToast('Rule created successfully', 'success');
     },
     onError: (error: any) => {
@@ -1083,7 +1083,7 @@ export const useDeleteKalamelaRule = () => {
       return api.deleteKalamelaRule(ruleId);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['kalamela', 'rules'] });
+      queryClient.invalidateQueries({ queryKey: kalamelaKey('rules') });
       addToast('Rule deleted successfully', 'success');
     },
     onError: (error: any) => {
@@ -1103,7 +1103,7 @@ export const useDistrictMembers = (params?: {
   search?: string;
 }) => {
   return useQuery({
-    queryKey: ['kalamela', 'districtMembers', params],
+    queryKey: kalamelaKey('districtMembers', params),
     queryFn: async () => {
       return await api.getDistrictMembers(params);
     },

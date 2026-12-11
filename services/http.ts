@@ -1,4 +1,5 @@
 import { getAuthToken, getRefreshToken, setAuthTokens, clearAuth, isTokenExpiringSoon, redirectToLogin } from './auth';
+import { getKalamelaSeasonId, switchToActiveSeason } from './kalamelaSeason';
 import { parseApiErrorBody, toUserFriendlyError } from './errorMessages';
 
 export const API_BASE_URL =
@@ -155,6 +156,10 @@ const handleResponse = async (res: Response, asBlob?: boolean) => {
     try {
       const errorData = JSON.parse(text);
       errorMsg = parseApiErrorBody(errorData, res.status);
+      const detail = typeof errorData?.detail === 'string' ? errorData.detail : '';
+      if (res.status === 409 && detail.includes('This season is closed')) {
+        switchToActiveSeason();
+      }
     } catch {
       if (text && text.length < 200) {
         errorMsg = text;
@@ -199,6 +204,13 @@ export const http = async <T = any>(
 
   if (authToken) {
     (mergedHeaders as any).Authorization = `Bearer ${authToken}`;
+  }
+
+  if (url.startsWith('/kalamela/admin') || url.startsWith('/kalamela/official')) {
+    const seasonId = getKalamelaSeasonId();
+    if (seasonId != null) {
+      (mergedHeaders as any)['X-Kalamela-Season'] = String(seasonId);
+    }
   }
 
   // Remove Content-Type if it was explicitly set to undefined (for FormData)
