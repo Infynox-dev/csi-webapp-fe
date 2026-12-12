@@ -3207,10 +3207,18 @@ class ApiService {
     }>(`/kalamela/admin/seasons/${seasonId}/catalog`, { token });
   }
 
-  async openKalamelaSeason(year: number) {
+  async openKalamelaSeason(payload: {
+    year: number;
+    rules: 'all' | number[];
+    fees: 'all' | number[];
+    events: 'all' | Array<{ id: number; event_type: 'individual' | 'group' }>;
+    include_schedules: boolean;
+    include_entries: boolean;
+    include_scores: boolean;
+  }) {
     const token = this.getToken();
     if (!token) throw new Error('Authentication required');
-    return httpPost<{ id: number; year: number; status: string }>('/kalamela/admin/seasons', { year }, { token });
+    return httpPost<{ id: number; year: number; status: string; copied: Record<string, number> }>('/kalamela/admin/seasons', payload, { token });
   }
 
   async copyKalamelaSeason(payload: {
@@ -3219,6 +3227,8 @@ class ApiService {
     fees: 'all' | number[];
     events: 'all' | Array<{ id: number; event_type: 'individual' | 'group' }>;
     include_schedules: boolean;
+    include_entries: boolean;
+    include_scores: boolean;
   }) {
     const token = this.getToken();
     if (!token) throw new Error('Authentication required');

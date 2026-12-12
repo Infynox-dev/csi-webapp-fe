@@ -21,8 +21,9 @@ import {
   useUpdateKalamelaRule
 } from '../../../hooks/queries';
 import { getRuleCategoryDisplayName, getRuleInputType } from '../../../utils/kalamelaValidation';
+import { KalamelaSeasonBar } from '../../../components/KalamelaSeasonBar';
 
-type TabType = 'categories' | 'registration-fees' | 'rules' | 'exports';
+type TabType = 'categories' | 'registration-fees' | 'rules' | 'exports' | 'season';
 
 interface KalamelaRule {
   id: number;
@@ -363,7 +364,7 @@ export const MasterData: React.FC = () => {
           </h1>
           <p className="mt-1 text-sm text-textMuted">Manage categories, registration fees, and rules for Kalamela events</p>
         </div>
-        {activeTab !== 'rules' && activeTab !== 'exports' && (
+        {(activeTab === 'categories' || activeTab === 'registration-fees') && (
           <Button
             variant="primary"
             size="sm"
@@ -429,6 +430,17 @@ export const MasterData: React.FC = () => {
           >
             <FileDown className="w-4 h-4" />
             Exports
+          </button>
+
+          <button
+            onClick={() => setActiveTab('season')}
+            className={`flex items-center gap-2 pb-3 px-1 border-b-2 font-medium text-sm transition-colors whitespace-nowrap ${activeTab === 'season'
+              ? 'border-primary text-primary'
+              : 'border-transparent text-textMuted hover:text-textDark hover:border-gray-300'
+              }`}
+          >
+            <Calendar className="w-4 h-4" />
+            Season
           </button>
         </div>
       </div>
@@ -838,6 +850,8 @@ export const MasterData: React.FC = () => {
             </div>
           </Card>
         </div>
+      ) : activeTab === 'season' ? (
+        <KalamelaSeasonBar placement="master" />
       ) : null
       }
 
