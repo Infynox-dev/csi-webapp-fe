@@ -8,6 +8,7 @@ import {
   subscribeKalamelaSeason,
 } from '../services/kalamelaSeason';
 import { Button } from './ui';
+import { formatRegistrationSeason } from '../services/authRouting';
 
 type Season = { id: number; year: number; status: string; is_active: boolean };
 type Catalog = {
@@ -22,7 +23,6 @@ export const KalamelaSeasonBar: React.FC = () => {
   const isAdmin = localStorage.getItem('user_type') === '1';
   const [seasons, setSeasons] = useState<Season[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(getKalamelaSeasonId());
-  const [openYear, setOpenYear] = useState('');
   const [showOpen, setShowOpen] = useState(false);
   const [showCopy, setShowCopy] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -71,7 +71,7 @@ export const KalamelaSeasonBar: React.FC = () => {
     setBusy(true);
     setError('');
     try {
-      const opened = await api.openKalamelaSeason(Number(openYear));
+      const opened = await api.openKalamelaSeason((active?.year ?? 0) + 1);
       setShowOpen(false);
       setKalamelaSeasonId(opened.id);
       await load();
@@ -167,7 +167,7 @@ export const KalamelaSeasonBar: React.FC = () => {
         >
           {seasons.map((season) => (
             <option key={season.id} value={season.id}>
-              {season.year} {season.status === 'active' ? '(active)' : '(closed)'}
+              {formatRegistrationSeason(season.year)} {season.status === 'active' ? '(active)' : '(closed)'}
             </option>
           ))}
         </select>
@@ -185,7 +185,7 @@ export const KalamelaSeasonBar: React.FC = () => {
 
       {selected && selected.status !== 'active' && (
         <div className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          {selected.year} is closed. You can look through it, and changes are turned off. The current season is {active?.year ?? 'the active year'}.
+          {formatRegistrationSeason(selected.year)} is closed. You can look through it, and changes are turned off. The current season is {active ? formatRegistrationSeason(active.year) : 'the active season'}.
         </div>
       )}
       {error && <p className="text-sm text-danger">{error}</p>}
@@ -194,20 +194,11 @@ export const KalamelaSeasonBar: React.FC = () => {
         <div className="rounded-md border border-borderColor bg-white p-4 shadow-sm">
           <h2 className="font-semibold text-textDark">Open a new season</h2>
           <p className="mt-1 text-sm text-textMuted">
-            The new season starts empty. Rules, fees, events, entries, and scores are not copied. The current season becomes read-only.
+            This opens {active ? formatRegistrationSeason(active.year + 1) : 'the next season'}. It starts empty. Rules, fees, events, entries, and scores are not copied. {active ? formatRegistrationSeason(active.year) : 'The current season'} becomes read-only.
           </p>
-          <input
-            type="number"
-            className="mt-3 h-10 w-32 rounded-md border border-borderColor px-3 text-sm"
-            value={openYear}
-            min={2000}
-            max={3000}
-            onChange={(event) => setOpenYear(event.target.value)}
-            placeholder="Year"
-          />
           <div className="mt-3 flex gap-2">
-            <Button type="button" size="sm" onClick={openSeason} disabled={busy || !openYear} isLoading={busy}>
-              Open season
+            <Button type="button" size="sm" onClick={openSeason} disabled={busy || !active} isLoading={busy}>
+              Open {active ? formatRegistrationSeason(active.year + 1) : 'season'}
             </Button>
             <Button type="button" variant="outline" size="sm" onClick={() => setShowOpen(false)}>
               Cancel
@@ -232,7 +223,7 @@ export const KalamelaSeasonBar: React.FC = () => {
             }}
           >
             {seasons.filter((season) => season.status !== 'active').map((season) => (
-              <option key={season.id} value={season.id}>{season.year}</option>
+              <option key={season.id} value={season.id}>{formatRegistrationSeason(season.year)}</option>
             ))}
           </select>
           <CopyList title="Rules" items={catalog.rules.map((rule) => ({ id: rule.id, label: rule.display_name || rule.rule_key }))} selected={ruleIds} onToggle={(id) => toggle(ruleIds, id, setRuleIds)} onAll={() => setRuleIds(catalog.rules.map((rule) => rule.id))} />
