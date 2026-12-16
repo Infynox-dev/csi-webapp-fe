@@ -62,7 +62,10 @@ export function formatDateTimeIST(
 ): string {
   const date = parseDate(value);
   if (!date) return '—';
-  return date.toLocaleString(APP_LOCALE, { ...defaultDateTimeOptions, ...options });
+  // dateStyle/timeStyle cannot be combined with day/hour fields.
+  const styled = Boolean(options?.dateStyle || options?.timeStyle);
+  const base = styled ? { timeZone: APP_TIMEZONE } : defaultDateTimeOptions;
+  return date.toLocaleString(APP_LOCALE, { ...base, ...options });
 }
 
 export function formatTimeIST(

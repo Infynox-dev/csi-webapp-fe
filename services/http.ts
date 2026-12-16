@@ -8,7 +8,7 @@ export const API_BASE_URL =
     : undefined) ||
   (typeof process !== 'undefined' && (process as any).env?.API_BASE_URL) ||
   (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_API_BASE_URL) ||
-  'https://csi-project-be.vercel.app/api';
+  'https://api.csimkdyouth.infynox.net/api';
 
 const DEFAULT_BASE_URL = API_BASE_URL;
 

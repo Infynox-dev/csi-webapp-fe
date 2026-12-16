@@ -200,7 +200,7 @@ export const PrintView: React.FC = () => {
         <div className="mt-12 pt-8 border-t-2 border-gray-300">
           <div className="grid grid-cols-2 gap-8">
             <div>
-              <p className="text-sm text-gray-600 mb-8">Unit President Signature:</p>
+              <p className="text-sm text-gray-600 mb-8">District Chairman Signature:</p>
               <div className="border-b border-gray-400 w-3/4"></div>
             </div>
             <div>

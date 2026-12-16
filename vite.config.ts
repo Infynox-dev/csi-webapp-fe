@@ -13,25 +13,12 @@ export default defineConfig(({ mode }) => {
         host: '0.0.0.0',
         proxy: useLocalApi
           ? {
-              // Logos/files: serve from production (local B2 credentials may differ)
-              '/api/files': {
-                target: 'https://csi-project-be.vercel.app',
-                changeOrigin: true,
-                secure: true,
-              },
-              // All other API calls: local backend (same-origin via proxy, no CORS)
               '/api': {
                 target: localApi,
                 changeOrigin: true,
               },
             }
-          : {
-              '/api/files': {
-                target: 'https://csi-project-be.vercel.app',
-                changeOrigin: true,
-                secure: true,
-              },
-            },
+          : undefined,
       },
       plugins: [react()],
       define: {
