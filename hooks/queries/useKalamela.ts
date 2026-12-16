@@ -426,7 +426,7 @@ export const useKalamelaPrintData = () => {
   return useQuery({
     queryKey: kalamelaKey('printData'),
     queryFn: async () => {
-      const response = await api.getKalamelaPrintData();
+      const response = await api.getOfficialPrintView();
       return response.data;
     },
   });

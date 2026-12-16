@@ -66,10 +66,14 @@ textarea::placeholder {
 
 /* Print styles */
 @media print {
-  .no-print {
+  .no-print,
+  body > :not(#root) {
     display: none !important;
   }
-  body {
+  body,
+  #root {
     background-color: white;
+    overflow: visible !important;
+    height: auto !important;
   }
 }

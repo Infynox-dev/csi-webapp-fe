@@ -3005,6 +3005,15 @@ class ApiService {
     return { data, status: 200 };
   }
 
+  // GET /kalamela/official/print.pdf - WeasyPrint registration form
+  async downloadOfficialRegistrationPdf(districtName?: string): Promise<void> {
+    const token = this.getToken();
+    if (!token) throw new Error('Authentication required');
+    const blob = await httpGet<Blob>('/kalamela/official/print.pdf', { token, asBlob: true });
+    const slug = (districtName || 'district').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    downloadBlob(blob, `${slug || 'district'}-kalamela-registration.pdf`);
+  }
+
   // ==================== KALAMELA ADMIN ENDPOINTS ====================
 
   // GET /kalamela/admin/home - Admin home with all events

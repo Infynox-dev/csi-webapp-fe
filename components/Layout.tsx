@@ -465,9 +465,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, [sidebarOpen]);
 
   return (
-    <div className="min-h-screen bg-bgLight flex flex-col no-print">
+    <div className="min-h-screen bg-bgLight flex flex-col print:block print:h-auto print:overflow-visible">
       {/* Navbar */}
-      <nav className="bg-white border-b border-borderColor sticky top-0 z-30 h-16">
+      <nav className="no-print bg-white border-b border-borderColor sticky top-0 z-30 h-16">
         <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 h-full">
           <div className="flex justify-between items-center h-full">
             <div className="flex items-center">
@@ -507,10 +507,10 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         </div>
       </nav>
 
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden print:block print:h-auto print:overflow-visible">
         {/* Sidebar */}
         <aside
-          className={`
+          className={`no-print
             fixed inset-y-0 left-0 z-20 w-64 bg-white border-r border-borderColor transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0
             ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
           `}
@@ -540,17 +540,17 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         {/* Mobile Overlay */}
         {sidebarOpen && (
           <div 
-            className="fixed inset-0 z-10 bg-black/35 backdrop-blur lg:hidden transition-opacity"
+            className="no-print fixed inset-0 z-10 bg-black/35 backdrop-blur lg:hidden transition-opacity"
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
         )}
 
         {/* Main Content */}
-        <main className="flex-1 overflow-auto bg-bgLight focus:outline-none" tabIndex={-1}>
-          <div className="max-w-[1200px] mx-auto p-4 sm:p-6 lg:p-8">
-            {userRole === 'unit' && <UnitRemovedMembersNotice />}
-            {onKalamelaStaff && <KalamelaSeasonBar />}
+        <main className="flex-1 overflow-auto bg-bgLight focus:outline-none print:overflow-visible print:h-auto" tabIndex={-1}>
+          <div className="max-w-[1200px] mx-auto p-4 sm:p-6 lg:p-8 print:max-w-none print:p-0">
+            {userRole === 'unit' && <div className="no-print"><UnitRemovedMembersNotice /></div>}
+            {onKalamelaStaff && <div className="no-print"><KalamelaSeasonBar /></div>}
             <div key={onKalamelaStaff ? `kalamela-${seasonId ?? 'active'}` : 'app'}>
               {children}
             </div>
